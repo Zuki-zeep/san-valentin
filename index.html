@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti 💘</title><style>
+
+.img-inicio{
+  width:210px;
+  height:210px;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+  margin:0 auto 20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+ 
+.img-confesion{
+  width:100%;
+  max-width:300px;
+  margin:30px auto 0;
+  display:block;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+ 
+:root{
+  --rosa:#ff5d8f;
+  --fondo:#fff0f6;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:var(--fondo);
+  color:#333;
+}
+
+/* 🌸 MENÚ */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:white;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  z-index:20;
+}
+
+nav ul{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  padding:15px;
+  margin:0;
+  list-style:none;
+}
+
+nav li{
+  cursor:pointer;
+  color:var(--rosa);
+  font-weight:600;
+}
+
+/* 🎶 REPRODUCTOR GLOBAL */
+#player{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:white;
+  border-radius:20px;
+  padding:15px;
+  width:220px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  z-index:30;
+}
+
+#player h4{
+  margin:0 0 10px;
+  color:var(--rosa);
+  text-align:center;
+}
+
+select{
+  width:100%;
+  padding:8px;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+/* 🌸 SECCIONES */
+section{
+  display:none;
+  padding:110px 20px 60px;
+  max-width:900px;
+  margin:auto;
+  animation:fade 0.6s;
+}
+
+section.active{ display:block; }
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:15px;
+}
+
+button{
+  background:var(--rosa);
+  color:white;
+  border:none;
+  padding:15px 30px;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(15px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 MENÚ -->
+<nav>
+  <ul>
+    <li onclick="mostrar('inicio')">Inicio</li>
+    <li onclick="mostrar('dibujos')">Dibujos</li>
+    <li onclick="mostrar('poemas')">Poemas</li>
+    <li onclick="mostrar('confesion')">Confesión</li>
+  </ul>
+</nav>
+
+<!-- 🎶 REPRODUCTOR GLOBAL -->
+<div id="player">
+  <h4>🎶 Cómo me siento contigo</h4>
+
+  <!-- CAMBIA LOS NOMBRES -->
+  <select onchange="cambiarCancion(this.value)">
+    <option value="">Elige una canción</option>
+    <option value="musica/System Of A Down - Lonely Day Official HD Video (1).mp3">Canción 1</option>
+
+    <option value="musica/Radiohead - Creep.mp3">Canción 2</option>
+    <option value="musica/Guns N' Roses - November Rain.mp3">Canción 3</option>
+    <option value="musica/Café Tacvba - Eres Video Oficial.mp3">Canción 4</option>
+
+  </select>
+
+  <audio id="audio" controls style="width:100%; margin-top:10px;"></audio>
+</div>
+
+<!-- 💖 INICIO -->
+<section id="inicio" class="active">
+  <div class="card">
+ 
+   <img src="imagenes/me.jpeg" class="img-inicio">
+
+    <h1>Para ti 💕</h1>
+    <p>
+      Felíz Día De San Valentín<br>
+      Esta página guarda muchas cosas que siento.<br>
+      La música también habla por mí 
+    </p>
+  </div>
+</section>
+
+<!-- 🎨 DIBUJOS -->
+<section id="dibujos">
+  <div class="card">
+    <h2>🎨 Dibujos</h2>
+    <div class="gallery">
+      <img src="imagenes/Draw1.jpeg">
+      <img src="imagenes/Draw2.jpeg">
+      <img src="imagenes/Draw3.jpeg">
+      <img src="imagenes/Draw4.jpeg">
+    </div>
+  </div>
+</section>
+
+<!--  POEMAS -->
+<section id="poemas">
+  <div class="card">
+    <h2> Poemas</h2>
+    <p>
+     No sé en qué momento<br>
+    te volviste parte de mis días,<br>
+    pero ahora todo se siente<br>
+    un poco más bonito<br>
+    cuando pienso en ti.
+    </p>
+<br></br>
+    <p>
+     No escribí esto para impresionarte,<br>
+     lo escribí porque sentí ganas.<br>
+     Y cuando algo nace así,<br>
+     suele ser verdad.
+    </p>
+    <br></br>
+    <p>
+    Me gusta cómo existes,<br>
+    así, sin darte cuenta.<br>
+    Cómo haces especiales<br>
+    cosas que antes<br>
+    eran normales.
+    </p>
+    <br></br>
+    <p>
+    No es solo lo bonita que eres,<br>
+    es la calma que traes contigo,<br>
+    la forma en que hablas,<br>
+    la manera en que te quedas<br>
+    en mis pensamientos.
+    </p>
+    <br></br>
+    <p>
+     No sé qué pase después,<br>
+     pero quería que supieras<br>
+     que para mí<br>
+     eres alguien especial,<br>
+     y eso ya es verdad.
+    </p>
+  </div>
+</section>
+
+<!-- 💘 CONFESIÓN -->
+<section id="confesion">
+  <div class="card" id="textoConfesion">
+    <h2> Confesión</h2>
+    <p>
+      Hay algo que quiero decirte…
+    </p>
+    <br>
+    <button onclick="confesar()">Leer</button>
+  </div>
+</section>
+
+<script>
+function mostrar(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function cambiarCancion(ruta){
+  const audio = document.getElementById("audio");
+  if(ruta){
+    audio.src = ruta;
+    audio.play();
+  }
+}
+
+function confesar(){
+  document.getElementById("textoConfesion").innerHTML=`
+    <h2>💖</h2>
+    <p>
+Últimamente no he estado bien.
+Me he sentido cansado, confundido,
+como si estuviera tratando de sostener cosas
+que pesan más de lo que parecen.
+<br></br>
+En medio de todo eso, apareciste tú.
+Y sin proponértelo,
+te volviste un lugar seguro.
+<br></br>
+Cada momento contigo aun a la distancia
+lo disfruté de verdad.
+Alegraste mis días,
+me hiciste sentir acompañado,
+y por eso quiero que sepas
+que para mí eres alguien hermosa y especial.
+<br></br>
+Aun así, quiero decir algo importante:
+no quiero que sientas que eres responsable de mí
+ni de lo que estoy pasando.
+Ese es un peso que no te corresponde
+y que es lo último que quisiera ponerte encima.
+<br></br>
+Tal vez soy un cobarde
+que aún no sabe qué hacer con todo lo que siente.
+Tal vez incluso, con el tiempo,
+me arrepienta de no haber sido algo más
+por ese mismo miedo.
+<br></br>
+Pero hoy, con honestidad,
+lo que más deseo
+es seguir teniéndote en mi vida.
+Seguir siendo tu amigo,
+seguir compartiendo tiempo contigo,
+mientras aprendo a sobrellevar
+mis propios problemas
+    </p>
+<!-- 🌸 IMAGEN FINAL -->
+    <img src="imagenes/you.jpeg" class="img-confesion">
+  `;
+}
+</script>
+
+</body>
+</html>
